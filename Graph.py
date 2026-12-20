@@ -1,6 +1,9 @@
 import networkx as nx
 import pickle
 import pathlib
+from Graph_Colors import ColorPalettes
+import matplotlib.pyplot as plt
+import random
 
 
 
@@ -213,3 +216,104 @@ class Graph_manager:
         graph = data[self.graph]
         graph.remove_edges_from(zip(node_a,node_b))
         self.save(data)
+
+    def plot(self,graph_name:str=None,palet:str=None,layout:str=None):
+        data = self.load()
+
+        self.check_graph(data,graph_name)
+        colors = ColorPalettes()
+
+        graph = data.get(self.graph)
+
+        colors_dict = {
+            "def" : colors.default,
+            "bold" : colors.bold,
+            "pastel": colors.pastel,
+            "flat": colors.flat,
+            "tailwind": colors.tailwind,
+            "tableau" : colors.tableau,
+            'seaborn' : colors.seaborn,
+            "neon" : colors.neon_palette,
+            "flu" : colors.fluorescent
+        }
+        color_palet = colors_dict.get(palet,colors.default)
+
+        fig, ax = plt.subplots(figsize=(8, 6))
+        fig.patch.set_facecolor("#1f1f1f")
+        ax.set_facecolor("#1f1f1f")
+        ax.axis("off")
+        layout_dict = {
+            "sp" : nx.spring_layout,
+            "sc" : nx.spectral_layout,
+            "ka" : nx.kamada_kawai_layout,
+            "cr" : nx.circular_layout,
+            "sh" : nx.shell_layout,
+        }
+        layout_func = layout_dict.get(layout, nx.kamada_kawai_layout)
+        pos = layout_func(graph)
+  
+        node_colors =[random.choice(color_palet) for _ in graph.nodes()]
+        nx.draw_networkx_nodes(
+            graph,
+            pos,
+            node_size=200,
+            node_color=node_colors,
+            ax=ax
+        )
+        nx.draw_networkx_edges(
+            graph,
+            pos,
+            ax=ax,
+            arrows=True,
+            arrowstyle="-|>",
+            arrowsize=15,
+            edge_color="#FFFFFF"
+        )
+        
+        for n,(x,y) in pos.items():
+            ax.text(
+                x,y +0.08,
+                n,
+                fontsize=10,
+                color="white",
+                ha ="center",
+                va ="center"
+            )
+
+        plt.title(self.graph,color="white")  
+        plt.show()
+        
+
+
+
+
+
+
+    
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+            
+
+
+
+
+            
