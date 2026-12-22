@@ -1,14 +1,14 @@
-from File_Module import File
+from File_Module import File as _File_ 
 from Graph_Module import Graph as _Graph_
-from Plot_Module import Plot
+from Plot_Module import Plot as _Plot_
 import networkx as nx
 
 
 class Graph():
     def __init__(self,file_name:str=None):
         self.graph = _Graph_()
-        self.file = File()
-        self.Plot = Plot()
+        self.file = _File_()
+        self.Plot = _Plot_()
         if file_name:
             self.file.create_file(file_name,set_active=True,ignore=True)
         else : 

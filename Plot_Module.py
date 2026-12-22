@@ -55,13 +55,13 @@ class Plot():
             ax=ax,
             arrows=True,
             arrowstyle="-|>",
-            arrowsize=15,
+            arrowsize=8,
             edge_color="#FFFFFF"
         )
 
         for n,(x,y) in pos.items():
             ax.text(
-                x,y +0.08,
+                x,y +0.1,
                 n,
                 fontsize=10,
                 color="white",
@@ -69,7 +69,7 @@ class Plot():
                 va ="center"
             )
 
-        plt.title("graph",color="white")  
+        plt.title(name,color="white")  
         plt.show()
         
 
