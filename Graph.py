@@ -1,12 +1,12 @@
 from File_Module import File
-from Graph_Module import Graph
+from Graph_Module import Graph as _Graph_
 from Plot_Module import Plot
 import networkx as nx
 
 
 class Graph():
     def __init__(self,file_name:str=None):
-        self.graph = Graph()
+        self.graph = _Graph_()
         self.file = File()
         self.Plot = Plot()
         if file_name:
