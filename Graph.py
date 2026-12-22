@@ -100,9 +100,7 @@ class Graph():
         
 
     def loader(self,func:str,args:dict,graph_name:str=None):
-        data = self.file.load()
-        self.check_graph(data,graph_name)
-        graph = data[self._graph]
+        graph , data = self.graph_loader(graph_name)
         funcs = {
             "add" : self.graph.add_node,
             "del" : self.graph.del_node,
@@ -118,6 +116,14 @@ class Graph():
             raise KeyError("fucntion dose not exists")
         graph = funcs[func](graph,**args)
         self.file.save(data)
+    
+
+
+    def graph_loader(self,graph_name:str=None):
+        if graph_name : 
+            self.check_graph(graph_name)
+        data = self.file.load()
+        return  data[self._graph] , data
 
 
 
@@ -190,13 +196,20 @@ class Graph():
                         }
         return self.loader("unk_a",args,graph_name)
 
-
-
-
+    
     def plot(self,palet:str=None,layout:str=None):
         data = self.file.load()
         graph = data[self._graph]
         self.Plot.plot(graph,palet,layout,self._graph)
+
+    def neighbors(self,node,graph_name:str=None):
+        graph = self.graph_loader(graph_name)
+        neighbors = graph.neighbors(graph,node)
+        return neighbors
+
+
+
+
 
 
         
