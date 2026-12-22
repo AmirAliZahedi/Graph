@@ -27,4 +27,4 @@ I started this project for three main reasons:
 
 This project is an ongoing learning experience, and I intend to gradually improve and expand it as I develop new ideas and requirements.
 
-![Graph Example](images/graph_example.png)
+![Graph Example](images/Freinds.png)
