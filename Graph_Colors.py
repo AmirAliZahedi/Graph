@@ -3,7 +3,7 @@ class ColorPalettes:
     default = (
         "#39FF14", "#FF8C00", "#00E5FF", "#B026FF",
         "#FFFF2E", "#00FF7F", "#FF00FF", "#FF0077",
-        "#00FFF7", "#5765fd"
+        "#00FFF7", "#5765fd", "#1DA37B", "#1CB624"
     )
 
     bold = (
