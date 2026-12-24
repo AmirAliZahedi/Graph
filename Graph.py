@@ -208,6 +208,27 @@ class Graph():
         return neighbors
 
 
+    def add_graphs(self,graph_name_A:str,graph_name_B:str,graph_name_C:str=None):
+        data = self.file.load()
+        if graph_name_A in data and graph_name_B in data :
+            graph_A = data[graph_name_A]
+            graph_B = data[graph_name_B]
+        else :
+            raise ValueError("graph dose not exists")
+        if graph_name_C is not None :
+            if graph_name_C not in data:
+                name =   graph_name_C 
+            else : 
+                raise NameError(f"there is a graph with {graph_name_C} name in this file")
+        else :
+            name = graph_name_A + '_' + graph_name_B
+        new_graph = self.graph.add(graph_A,graph_B)
+        data[name] = new_graph
+        return self.file.save(data)
+
+
+
+
 
 
 

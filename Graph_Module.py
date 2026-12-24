@@ -85,12 +85,23 @@ class Graph():
         else :
             raise ValueError(f"graph has not {node_to}")
 
+
+
+
+
     def neighbors(self,graph,node,):
         if graph.has_node(node):
             neighbors = list(graph.neighbors(node))
             return neighbors
         else :
-            raise ValueError (f"graph has not {node}")   
+            raise ValueError (f"graph has not {node}")  
+
+    def add(self,graph_a,graph_b):
+        graph_c = nx.compose(graph_a,graph_b)
+        return graph_c 
+
+
+    
 
 
         
