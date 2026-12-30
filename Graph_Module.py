@@ -99,6 +99,21 @@ class Graph():
     def add(self,graph_a,graph_b):
         graph_c = nx.compose(graph_a,graph_b)
         return graph_c 
+    
+    def sub_graph(self,nodes:list,graph):
+        if not all(node in graph.nodes for node in nodes):
+            raise ValueError("One or more nodes do not exist in the graph.")
+        sub_graph  = nx.DiGraph()
+        sub_graph.nodes = nodes 
+        sub_edges = [] 
+        for edge in graph.edges :
+            if edge[0] in nodes and edge[1] in nodes :
+                sub_edges.append((edge[0],edge[1]))
+        sub_graph.add_edges_from(sub_edges)
+        return sub_graph
+            
+
+
 
 
     
