@@ -12,7 +12,7 @@ class Graph():
         if file_name:
             self.file.create_file(file_name,set_active=True,ignore=True)
         else : 
-            self.file.create_file("main.pkl",set_active=True,ignore=True)
+            self.file.create_file("main.graph",set_active=True,ignore=True)
 
 
 
@@ -96,9 +96,6 @@ class Graph():
         return True
 
 
-
-        
-
     def loader(self,func:str,args:dict,graph_name:str=None):
         graph , data = self.graph_loader(graph_name)
         funcs = {
@@ -135,6 +132,7 @@ class Graph():
             "nodes" :nodes
         }
         return self.loader("add",args,graph_name)
+
 
     def del_node(self,nodes:list,graph_name:str=None):
         args = {
