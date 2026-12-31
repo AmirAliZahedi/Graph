@@ -9,9 +9,6 @@ class File:
         else :
             self.base = Path(__file__).resolve().parent
 
-
-
-
     def check_path(self,path:str,exists:bool=None):
         temp_path = Path(path)
         check ={
@@ -30,14 +27,12 @@ class File:
         else : 
             return check
 
-
-
     def create_file(self,file_path:str,set_active:bool=None,ignore:bool=None):
         file_temp= self.base / file_path
         if ignore:
             if file_temp.exists():
                 if set_active :
-                    self.file = file_temp
+                    self.active_file = file_temp
                 return None
 
         self.check_path(file_temp,exists=True)
@@ -45,23 +40,21 @@ class File:
         with file_temp.open("wb") as f:
             pickle.dump({},f)
         if set_active :
-            self.file = file_temp
+            self.active_file = file_temp
         return True
 
-
-
     def select_file(self,file_path:str):
-        temp_path = self.base / file_path if file_path is not None else self.file
+        temp_path = self.base / file_path if file_path is not None else self.active_file
         if not temp_path.exists() or not temp_path.is_file():
              raise FileNotFoundError(f"file {file_path} not found")
         else :
-            self.file = temp_path
+            self.active_file = temp_path
             return True 
 
 
         
     def delete_file(self,file_path:str=None):
-        temp_path = self.base / file_path if file_path is not None else self.file
+        temp_path = self.base / file_path if file_path is not None else self.active_file
         if temp_path.exists() and temp_path.is_file() :
             temp_path.unlink()
             return True
@@ -85,7 +78,7 @@ class File:
 
 
     def load(self,file_path:str=None):
-        temp_path = self.base / file_path if file_path is not None else self.file
+        temp_path = self.base / file_path if file_path is not None else self.active_file
         if not temp_path.exists() or not temp_path.is_file() : 
             raise FileNotFoundError(f"file : {file_path} not found")
         else :
@@ -95,7 +88,7 @@ class File:
             
 
     def save(self,data,file_path:str=None,):
-        temp_path = self.base / file_path if file_path is not None else self.file
+        temp_path = self.base / file_path if file_path is not None else self.active_file
         if not temp_path.exists() or not temp_path.is_file() : 
             raise FileNotFoundError(f"file : {file_path} not found")
         else :  
