@@ -27,5 +27,8 @@ I started this project for three main reasons:
 
 This project is an ongoing learning experience, and I intend to gradually improve and expand it as I develop new ideas and requirements.
 
+And i also intend to Learn "Networkx" at the same time.
+
+# Examples
 
 ![Graph Example](Images/Friends.png)
