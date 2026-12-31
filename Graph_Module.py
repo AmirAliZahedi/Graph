@@ -4,6 +4,7 @@ import networkx as nx
 class Graph():
     def __init__(self):
         pass
+    # node management 
 
     def add_node(self,graph,nodes:list,):
         if len(nodes) == 0 : raise ValueError("node list is empty")
@@ -19,7 +20,7 @@ class Graph():
             else :
                 raise ValueError("node dose not exists")
         return graph
-                  
+
     def upd_node(self,graph,node,new_node):
         if graph.has_node(node):
             nx.relabel_nodes(
@@ -31,6 +32,8 @@ class Graph():
         else:
             raise ValueError("node dose not exists")
 
+    # edge management
+
     def link(self,graph,node_a:list,node_b:list,):
         self.val_edges(node_a,node_b)
         graph.add_edges_from(zip(node_a,node_b))
@@ -41,6 +44,8 @@ class Graph():
         graph.remove_edges_from(zip(node_a,node_b))
         return graph
 
+
+
     def val_edges(self,node_a:list,node_b,step:int=None):
         if len(node_a) == 0 or len(node_b) == 0 :
             raise ValueError("node lists can not be empty")
@@ -48,6 +53,8 @@ class Graph():
             return None
         if len(node_a) != len(node_b) :
             raise ValueError("node lists should be in equal size")
+
+
 
     def link_to(self,graph,node_a:list,node_b:list,):
         self.val_edges(node_a,node_b,step=1)
@@ -87,14 +94,32 @@ class Graph():
 
 
 
+    # neighbors and degree 
 
-
-    def neighbors(self,graph,node,):
+    def neighbors(self,graph,node,)->dict:
         if graph.has_node(node):
             neighbors = list(graph.neighbors(node))
             return neighbors
         else :
-            raise ValueError (f"graph has not {node}")  
+            raise ValueError (f"graph has not {node}")
+
+
+
+
+    def degree(self,graph,nodes:list):
+        """
+        # Degree 
+        Function input  :  a list of graph nodes 
+        \\
+        Function output :  a dictionary of nodes and their degrees
+        """
+        if all(graph.has_node(node) for node in nodes) :
+            return dict(graph.degree(nodes))
+        else : 
+            raise ValueError("node do not exists")
+
+
+    # operations
 
     def add(self,graph_a,graph_b):
         graph_c = nx.compose(graph_a,graph_b)
