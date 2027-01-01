@@ -96,27 +96,28 @@ class Graph():
 
     # neighbors and degree 
 
-    def neighbors(self,graph,node,)->dict:
+    def neighbors(self,graph,node,All:bool=None):
         if graph.has_node(node):
-            neighbors = list(graph.neighbors(node))
-            return neighbors
+            if All == True : 
+                return graph.all_neighbors(node)
+            return graph.neighbors(node)
         else :
             raise ValueError (f"graph has not {node}")
 
 
 
+    def missing_nodes(self,graph,nodes:list,missed:bool=None):
+        missing =  [node for node in nodes if not graph.has_node(node)]
+        if missed == True :
+            return missing
+        if missing : 
+            raise  ValueError(f"nodes do not exists in graph : {missing}")
+        else:
+            pass
 
     def degree(self,graph,nodes:list):
-        """
-        # Degree 
-        Function input  :  a list of graph nodes 
-        \\
-        Function output :  a dictionary of nodes and their degrees
-        """
-        if all(graph.has_node(node) for node in nodes) :
-            return dict(graph.degree(nodes))
-        else : 
-            raise ValueError("node do not exists")
+        self.missing_nodes(graph,nodes)
+        return dict(graph.degree(nodes))
 
 
     # operations
@@ -124,19 +125,12 @@ class Graph():
     def add(self,graph_a,graph_b):
         graph_c = nx.compose(graph_a,graph_b)
         return graph_c 
+
+
     
-    def sub_graph(self,nodes:list,graph):
-        if not all(node in graph.nodes for node in nodes):
-            raise ValueError("One or more nodes do not exist in the graph.")
-        sub_graph  = nx.DiGraph()
-        sub_graph.nodes = nodes 
-        sub_edges = [] 
-        for edge in graph.edges :
-            if edge[0] in nodes and edge[1] in nodes :
-                sub_edges.append((edge[0],edge[1]))
-        sub_graph.add_edges_from(sub_edges)
-        return sub_graph
-            
+    def sub_graph(self,graph,nodes):
+        self.missing_nodes(graph,nodes)
+        return graph.subgraph(nodes)
 
 
 
