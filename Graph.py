@@ -141,9 +141,9 @@ class Graph():
     
 
     def graph_loader(self,graph_name:str=None):
-        if graph_name : 
-            self.check_graph(graph_name)
         data = self.File.load()
+        if graph_name : 
+            self.check_graph(data,graph_name)
         return  data[self._graph] , data
 
 
@@ -216,7 +216,7 @@ class Graph():
         
     def unlink_all(self,node_to,graph_name:str=None):
         args = {
-                "node_a" :node_to,
+                "node_to" :node_to,
                 }
         return self.loader("unk_a",args,graph_name)
 
@@ -231,7 +231,9 @@ class Graph():
         self.Plot.plot(graph,palet,layout,self._graph)
 
     def neighbors(self,node,graph_name:str=None,All:bool=None):
-        graph = self.graph_loader(graph_name)
+        data  = self.File.load()
+        self.check_graph(data,graph_name)
+        graph = data[graph_name]
         neighbors = graph.neighbors(graph,node,All)
         return neighbors
 
