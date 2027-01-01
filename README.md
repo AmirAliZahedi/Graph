@@ -27,7 +27,8 @@ I started this project for three main reasons:
 
 This project is an ongoing learning experience, and I intend to gradually improve and expand it as I develop new ideas and requirements.
 
-And i also intend to Learn Networkx at the same time.
+And i also intend to Learn Networkx library at the same time.
+Networkx is a great library for network analysis in python : https://networkx.org
 
 # Examples
 
