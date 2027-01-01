@@ -230,10 +230,13 @@ class Graph():
         graph = data[self._graph]
         self.Plot.plot(graph,palet,layout,self._graph)
 
-    def neighbors(self,node,graph_name:str=None):
+    def neighbors(self,node,graph_name:str=None,All:bool=None):
         graph = self.graph_loader(graph_name)
-        neighbors = graph.neighbors(graph,node)
+        neighbors = graph.neighbors(graph,node,All)
         return neighbors
+
+
+
 
 
     def add_graphs(self,graph_name_A:str,graph_name_B:str,graph_name_C:str=None):
